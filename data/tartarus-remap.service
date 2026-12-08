@@ -1,0 +1,11 @@
+[Unit]
+Description=Remappage du Razer Tartarus Pro
+
+[Service]
+ExecStart=/usr/bin/tartarus-remapd
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

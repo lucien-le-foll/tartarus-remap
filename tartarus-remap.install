@@ -1,0 +1,10 @@
+post_install() {
+    # Rend le Tartarus et le clavier virtuel accessibles tout de suite, sans redémarrer.
+    modprobe uinput 2> /dev/null || true
+    udevadm control --reload 2> /dev/null || true
+    udevadm trigger --action=change --subsystem-match=input --subsystem-match=misc 2> /dev/null || true
+}
+
+post_upgrade() {
+    post_install
+}

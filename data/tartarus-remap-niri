@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Ajoute (ou enlève avec --remove) la règle de fenêtre dans la configuration Niri.
+set -euo pipefail
+
+source_rule="${TARTARUS_REMAP_RULE:-/usr/share/tartarus-remap/niri.kdl}"
+folder="${XDG_CONFIG_HOME:-$HOME/.config}/niri"
+config="$folder/config.kdl"
+rule="$folder/tartarus-remap.kdl"
+line='include "./tartarus-remap.kdl"'
+
+if [[ ! -f "$config" ]]; then
+    echo "Pas de configuration Niri dans $folder, rien à faire."
+    exit 0
+fi
+
+backup="$(mktemp "$folder/.config.kdl.XXXXXX")"
+trap 'rm -f "$backup"' EXIT
+cat "$config" > "$backup"
+
+# « cat > » plutôt que « mv » : un config.kdl qui est un lien symbolique le reste.
+if [[ "${1:-}" == "--remove" ]]; then
+    grep -vxF "$line" "$backup" > "$config" || true
+    rm -f "$rule"
+    echo "Règle Niri enlevée."
+    exit 0
+fi
+
+previous=""
+[[ -f "$rule" ]] && previous="$(cat "$rule")"
+cp "$source_rule" "$rule"
+if ! grep -qxF "$line" "$config"; then
+    # Le fichier de Pond ne finit pas par un retour à la ligne.
+    [[ -n "$(tail -c1 "$config")" ]] && echo >> "$config"
+    echo "$line" >> "$config"
+fi
+
+if command -v niri > /dev/null && ! output="$(niri validate -c "$config" 2>&1)"; then
+    cat "$backup" > "$config"
+    if [[ -n "$previous" ]]; then printf '%s\n' "$previous" > "$rule"; else rm -f "$rule"; fi
+    echo "Niri refuse la règle, ta configuration est restée comme avant :" >&2
+    echo "$output" >&2
+    exit 1
+fi
+echo "Règle Niri ajoutée : $rule"

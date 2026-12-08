@@ -1,0 +1,9 @@
+# Paquets Arch construits par makepkg
+*.pkg.tar.zst
+pkg/
+src/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/

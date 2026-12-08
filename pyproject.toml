@@ -1,0 +1,4 @@
+# Uniquement pour lancer les tests : python -m pytest
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

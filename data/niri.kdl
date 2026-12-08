@@ -1,0 +1,17 @@
+// Fenêtre de Tartarus Remap : flottante, floutée derrière, coins arrondis.
+// Ajouté par tartarus-remap-niri. « tartarus-remap-niri --remove » l'enlève.
+window-rule {
+    match app-id="^tartarus-remap$"
+
+    open-floating true
+    default-column-width { fixed 1120; }
+    default-window-height { fixed 790; }
+    geometry-corner-radius 32
+    clip-to-geometry true
+    draw-border-with-background false
+
+    background-effect {
+        blur true
+        xray false
+    }
+}

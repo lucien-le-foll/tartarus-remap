@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Tartarus Remap
+Comment=Changer les touches du Razer Tartarus Pro
+Exec=tartarus-remap
+Icon=tartarus-remap
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=razer;tartarus;touches;clavier;remap;layer;
+StartupWMClass=tartarus-remap

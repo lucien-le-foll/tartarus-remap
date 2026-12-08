@@ -1,0 +1,6 @@
+# Donne à la personne connectée devant l'écran l'accès au Tartarus Pro et au
+# clavier virtuel, sans droits administrateur. Doit passer avant 73-seat-late.rules.
+ACTION=="remove", GOTO="tartarus_remap_end"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="1532", ATTRS{idProduct}=="0244", TAG+="uaccess"
+SUBSYSTEM=="misc", KERNEL=="uinput", OPTIONS+="static_node=uinput", TAG+="uaccess"
+LABEL="tartarus_remap_end"
